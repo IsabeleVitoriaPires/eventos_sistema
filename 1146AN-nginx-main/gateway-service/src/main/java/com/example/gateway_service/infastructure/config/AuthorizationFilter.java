@@ -25,10 +25,7 @@ public class AuthorizationFilter implements WebFilter {
     @Value("${jwt.secret}")
     private String jwtSecret;
 
-    private static final Map<String, RoleType> routeRole = Map.of(
-        "/demo1/waiter", RoleType.WAITER,
-        "/demo1/customer", RoleType.CUSTOMER
-    );
+    private static final Map<String, RoleType> routeRole = Map.of();
 
     private boolean isAuthorized(String path, RoleType role) {
         for (Map.Entry<String, RoleType> entry : routeRole.entrySet()) {
